@@ -136,6 +136,18 @@ jobs:
       UPSTREAM_REPO: ${{ needs.resolve-upstream.outputs.repo }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - name: 对齐远端最新 main
+        run: |
+          git fetch -q origin main
+          git reset -q --hard origin/main
+
+      - name: Configure git
+        run: |
+          git config user.name "backup-bot"
+          git config user.email "backup-bot@users.noreply.github.com"
+
       - name: Mirror releases and APK assets add-only
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
