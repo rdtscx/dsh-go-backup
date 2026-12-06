@@ -1,1 +1,314 @@
-[]
+[
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.7.0-arm64.apk",
+        "size": 238098604,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:51:05Z",
+    "name": "DSH Go 1.7.0",
+    "tag": "v1.7.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.6.1-arm64.apk",
+        "size": 236745457,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/dsh-go-1.6.1-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:51:22Z",
+    "name": "DSH Go 1.6.1",
+    "tag": "v1.6.1"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.6.0-arm64.apk",
+        "size": 236745372,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:51:35Z",
+    "name": "DSH Go 1.6.0",
+    "tag": "v1.6.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.5.0-arm64.apk",
+        "size": 233532110,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/dsh-go-1.5.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:51:53Z",
+    "name": "DSH Go 1.5.0",
+    "tag": "v1.5.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.4.1-arm64.apk",
+        "size": 233442996,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.1/dsh-go-1.4.1-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:52:09Z",
+    "name": "DSH Go 1.4.1",
+    "tag": "v1.4.1"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.4.0-arm64.apk",
+        "size": 233428088,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.0/dsh-go-1.4.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:52:27Z",
+    "name": "DSH Go 1.4.0",
+    "tag": "v1.4.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.3.0-arm64.apk",
+        "size": 239344269,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.3.0/dsh-go-1.3.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:52:44Z",
+    "name": "DSH Go 1.3.0",
+    "tag": "v1.3.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.2.0-arm64.apk",
+        "size": 232171650,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:52:59Z",
+    "name": "DSH Go 1.2.0",
+    "tag": "v1.2.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.1.0-arm64.apk",
+        "size": 231458868,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.1.0/dsh-go-1.1.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:53:15Z",
+    "name": "DSH Go 1.1.0",
+    "tag": "v1.1.0"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.16-arm64.apk",
+        "size": 215012134,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.16/dsh-go-1.0.16-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:53:28Z",
+    "name": "DSH Go 1.0.16",
+    "tag": "v1.0.16"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.15-arm64.apk",
+        "size": 210847089,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.15/dsh-go-1.0.15-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:53:46Z",
+    "name": "DSH Go 1.0.15",
+    "tag": "v1.0.15"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.14-arm64.apk",
+        "size": 210878366,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.14/dsh-go-1.0.14-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:54:04Z",
+    "name": "DSH Go 1.0.14",
+    "tag": "v1.0.14"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.13-arm64.apk",
+        "size": 194716760,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.13/dsh-go-1.0.13-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:54:23Z",
+    "name": "DSH Go 1.0.13",
+    "tag": "v1.0.13"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.12-arm64.apk",
+        "size": 194652150,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.12/dsh-go-1.0.12-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:54:39Z",
+    "name": "DSH Go 1.0.12",
+    "tag": "v1.0.12"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.11-arm64.apk",
+        "size": 194097985,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.11/dsh-go-1.0.11-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:54:55Z",
+    "name": "DSH Go 1.0.11",
+    "tag": "v1.0.11"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.10-arm64.apk",
+        "size": 192768115,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.10/dsh-go-1.0.10-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:55:12Z",
+    "name": "DSH Go 1.0.10",
+    "tag": "v1.0.10"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.9-arm64.apk",
+        "size": 206084141,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.9/dsh-go-1.0.9-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:55:29Z",
+    "name": "DSH Go 1.0.9",
+    "tag": "v1.0.9"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.8-arm64.apk",
+        "size": 205180162,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.8/dsh-go-1.0.8-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:55:45Z",
+    "name": "DSH Go 1.0.8",
+    "tag": "v1.0.8"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.7-arm64.apk",
+        "size": 204987160,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.7/dsh-go-1.0.7-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:56:02Z",
+    "name": "DSH Go 1.0.7",
+    "tag": "v1.0.7"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.6-arm64.apk",
+        "size": 204974915,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.6/dsh-go-1.0.6-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:56:20Z",
+    "name": "DSH Go 1.0.6",
+    "tag": "v1.0.6"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.5-arm64.apk",
+        "size": 204970558,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.5/dsh-go-1.0.5-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:56:38Z",
+    "name": "DSH Go 1.0.5",
+    "tag": "v1.0.5"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.4-arm64.apk",
+        "size": 204959893,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.4/dsh-go-1.0.4-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:56:58Z",
+    "name": "DSH Go 1.0.4",
+    "tag": "v1.0.4"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.3-arm64.apk",
+        "size": 204943907,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.3/dsh-go-1.0.3-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:57:13Z",
+    "name": "DSH Go 1.0.3",
+    "tag": "v1.0.3"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.2-arm64.apk",
+        "size": 187470730,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.2/dsh-go-1.0.2-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:57:30Z",
+    "name": "DSH Go 1.0.2",
+    "tag": "v1.0.2"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.1-arm64.apk",
+        "size": 187466510,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.1/dsh-go-1.0.1-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:57:49Z",
+    "name": "DSH Go 1.0.1",
+    "tag": "v1.0.1"
+  },
+  {
+    "assets": [
+      {
+        "name": "dsh-go-1.0.0-arm64.apk",
+        "size": 187411346,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.0/dsh-go-1.0.0-arm64.apk"
+      }
+    ],
+    "date": "2026-12-06T16:58:04Z",
+    "name": "DSH Go 1.0.0",
+    "tag": "v1.0.0"
+  }
+]
