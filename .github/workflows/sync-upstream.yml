@@ -114,12 +114,21 @@ jobs:
           git push origin "HEAD:main"
 
       - name: Mirror tags add-only
+        env:
+          GIT_TERMINAL_PROMPT: "0"
         run: |
-          git fetch --no-tags --force upstream '+refs/tags/*:refs/tags/*'
-          git ls-remote --tags origin | cut -f2 > /tmp/remote-tags
+          # tag 仅作源码溯源，非下载入口；整步容错 + 限时，避免单次推送卡住阻断后续 Release 镜像
+          set +e
+          timeout 240 git fetch --no-tags --force upstream '+refs/tags/*:refs/tags/*'
+          git ls-remote --tags origin | cut -f2 | sed 's#refs/tags/##' > /tmp/remote-tags
+          missing=""
           for tag in $(git tag); do
-            grep -qx "refs/tags/${tag}" /tmp/remote-tags || git push origin "refs/tags/${tag}" || true
+            grep -qx "$tag" /tmp/remote-tags || missing="$missing $tag"
           done
+          if [ -n "$missing" ]; then
+            timeout 240 git push origin $missing
+          fi
+          exit 0
 
   mirror-releases:
     needs: [resolve-upstream, mirror-code]
