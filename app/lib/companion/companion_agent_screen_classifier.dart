@@ -316,10 +316,15 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
           try {
             settleUsage(usage);
           } on SqliteException catch (error) {
-            if (error.resultCode != SqlError.SQLITE_BUSY && error.resultCode != SqlError.SQLITE_LOCKED) rethrow;
+            final readOnly = error.resultCode == SqlError.SQLITE_READONLY;
+            if (!readOnly && error.resultCode != SqlError.SQLITE_BUSY && error.resultCode != SqlError.SQLITE_LOCKED) {
+              rethrow;
+            }
             // The model already replied. Keep the actual usage while its stream drains.
             pendingUsage = usage;
             preserveUsage(usage);
+            // Preserve the returned evidence before reporting the primary write failure.
+            if (readOnly) rethrow;
           }
           completeReceipt = usage['terminal'] == 'complete';
           hostTurnEnded = usage['terminal'] == 'provider_error' && usage['stop_reason'] == 'end_turn';
@@ -338,7 +343,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
       if (decoded == null) {
         // A complete, empty message can pace this screen even when its adapter has no dispatch receipt.
         if (image == null && completeReceipt && message.stopReason == 'end_turn' &&
-            message.text.trim().isEmpty) {
+            !companionScreenHasText(message.text)) {
           onEmptyText?.call();
         }
         failed('request_failed');
