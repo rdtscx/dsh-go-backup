@@ -5326,6 +5326,15 @@ class L10nZh extends L10n {
   String get companionLogHalf => '半屏看记录';
 
   @override
+  String get companionOrbFrameHint => '拖动挪她，双指缩放';
+
+  @override
+  String get companionOrbFrameReset => '复位';
+
+  @override
+  String get companionOrbFrameDone => '完成';
+
+  @override
   String get companionMenuHistory => '查看聊天记录';
 
   @override
@@ -29817,6 +29826,69 @@ class L10nZh extends L10n {
 
   @override
   String get viewPlaybackSpeed => '播放速度';
+
+  @override
+  String get visitCalendarTitle => '来过的日子';
+
+  @override
+  String get visitStreakLabel => '连续来了';
+
+  @override
+  String visitDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '天');
+    return '$_temp0';
+  }
+
+  @override
+  String get visitThisMonth => '本月';
+
+  @override
+  String get visitInAll => '一共';
+
+  @override
+  String get visitMonthPrevious => '上个月';
+
+  @override
+  String get visitMonthNext => '下个月';
+
+  @override
+  String visitDayCame(String date) {
+    return '$date，来过';
+  }
+
+  @override
+  String get visitMilestoneFirst => '第一个泡泡，欢迎来海边';
+
+  @override
+  String get visitMilestone3 => '连续 3 天，鲸鱼记住你了';
+
+  @override
+  String get visitMilestone7 => '整整一周，海边多了张熟面孔';
+
+  @override
+  String get visitMilestone14 => '两周没断，浪都认得你了';
+
+  @override
+  String get visitMilestone30 => '连续 30 天，攒满一个月的泡泡';
+
+  @override
+  String get visitMilestone100 => '100 天了，这片海有你一份';
+
+  @override
+  String get visitMilestone365 => '一整年，谢谢你每天都来';
+
+  @override
+  String visitTopLine(int count) {
+    return '来过 $count 天';
+  }
+
+  @override
+  String visitStarsLine(int stars) {
+    final intl.NumberFormat starsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String starsString = starsNumberFormat.format(stars);
+
+    return '$starsString 人在 GitHub 点了 Star';
+  }
 
   @override
   String get voiceSettingsTitle => '语音';

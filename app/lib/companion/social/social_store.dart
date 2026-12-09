@@ -207,10 +207,19 @@ class SocialStore {
 
   int get revision => _db.select('SELECT revision FROM settings').single['revision'] as int;
 
+  ({int revision, int? pendingHosting}) get snapshotMetadata {
+    final row = _db
+        .select('SELECT revision, CASE WHEN hosting_dirty=1 THEN hosting_revision END AS pending_hosting FROM settings')
+        .single;
+    return (revision: row['revision'] as int, pendingHosting: row['pending_hosting'] as int?);
+  }
+
   int? get pendingHosting {
     final rows = _db.select('SELECT hosting_revision FROM settings WHERE hosting_dirty=1');
     return rows.isEmpty ? null : rows.single['hosting_revision'] as int;
   }
+
+  bool get hidden => _db.select('SELECT hidden FROM settings').single['hidden'] == 1;
 
   void hostingApplied(int revision) =>
       _db.execute('UPDATE settings SET hosting_dirty=0 WHERE hosting_revision=? AND hosting_dirty=1', [revision]);
