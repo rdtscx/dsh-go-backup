@@ -5,6 +5,26 @@
         "name": "dsh-go-1.7.0-arm64.apk",
         "size": 238098604,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.7.0-ios-unsigned.ipa",
+        "size": 137297465,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.7.0/dsh-go-1.7.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "dsh-go-1.7.0-ohos-unsigned.hap",
+        "size": 134002947,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.7.0/dsh-go-1.7.0-ohos-unsigned.hap"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.7.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 14752,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.7.0/update.json"
       }
     ],
     "date": "2026-12-06T16:51:05Z",
@@ -17,6 +37,31 @@
         "name": "dsh-go-1.6.1-arm64.apk",
         "size": 236745457,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/dsh-go-1.6.1-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.6.1-from-1.4.1-arm64.dshdelta",
+        "size": 28758690,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/dsh-go-1.6.1-from-1.4.1-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.6.1-from-1.5.0-arm64.dshdelta",
+        "size": 28103845,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/dsh-go-1.6.1-from-1.5.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.6.1-from-1.6.0-arm64.dshdelta",
+        "size": 21760816,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/dsh-go-1.6.1-from-1.6.0-arm64.dshdelta"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 404,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 3159,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.1/update.json"
       }
     ],
     "date": "2026-12-06T16:51:22Z",
@@ -29,6 +74,41 @@
         "name": "dsh-go-1.6.0-arm64.apk",
         "size": 236745372,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.6.0-from-1.4.0-arm64.dshdelta",
+        "size": 28686712,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-from-1.4.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.6.0-from-1.4.1-arm64.dshdelta",
+        "size": 28758605,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-from-1.4.1-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.6.0-from-1.5.0-arm64.dshdelta",
+        "size": 28103760,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-from-1.5.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.6.0-ios-unsigned.ipa",
+        "size": 136827035,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "dsh-go-1.6.0-ohos-unsigned.hap",
+        "size": 133506290,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/dsh-go-1.6.0-ohos-unsigned.hap"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 404,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 10063,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.6.0/update.json"
       }
     ],
     "date": "2026-12-06T16:51:35Z",
@@ -41,6 +121,36 @@
         "name": "dsh-go-1.5.0-arm64.apk",
         "size": 233532110,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/dsh-go-1.5.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.5.0-from-1.4.0-arm64.dshdelta",
+        "size": 25442721,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/dsh-go-1.5.0-from-1.4.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.5.0-from-1.4.1-arm64.dshdelta",
+        "size": 25498548,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/dsh-go-1.5.0-from-1.4.1-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.5.0-ios-unsigned.ipa",
+        "size": 134404222,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/dsh-go-1.5.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "dsh-go-1.5.0-ohos-unsigned.hap",
+        "size": 130271049,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/dsh-go-1.5.0-ohos-unsigned.hap"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 299,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 13844,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.5.0/update.json"
       }
     ],
     "date": "2026-12-06T16:51:53Z",
@@ -53,6 +163,26 @@
         "name": "dsh-go-1.4.1-arm64.apk",
         "size": 233442996,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.1/dsh-go-1.4.1-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.4.1-from-1.4.0-arm64.dshdelta",
+        "size": 25482520,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.1/dsh-go-1.4.1-from-1.4.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.4.1-ios-unsigned.ipa",
+        "size": 129673089,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.1/dsh-go-1.4.1-ios-unsigned.ipa"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 194,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.1/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 9547,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.1/update.json"
       }
     ],
     "date": "2026-12-06T16:52:09Z",
@@ -65,6 +195,26 @@
         "name": "dsh-go-1.4.0-arm64.apk",
         "size": 233428088,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.0/dsh-go-1.4.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.4.0-ios-unsigned.ipa",
+        "size": 129653636,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.0/dsh-go-1.4.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "dsh-go-1.4.0-ohos-unsigned.hap",
+        "size": 125331075,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.0/dsh-go-1.4.0-ohos-unsigned.hap"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 5382,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.4.0/update.json"
       }
     ],
     "date": "2026-12-06T16:52:27Z",
@@ -77,6 +227,21 @@
         "name": "dsh-go-1.3.0-arm64.apk",
         "size": 239344269,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.3.0/dsh-go-1.3.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.3.0-ios-unsigned.ipa",
+        "size": 126020561,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.3.0/dsh-go-1.3.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.3.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 17432,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.3.0/update.json"
       }
     ],
     "date": "2026-12-06T16:52:44Z",
@@ -89,6 +254,21 @@
         "name": "dsh-go-1.2.0-arm64.apk",
         "size": 232171650,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.2.0-ios-unsigned.ipa",
+        "size": 123474162,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.2.0/dsh-go-1.2.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.2.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 11276,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.2.0/update.json"
       }
     ],
     "date": "2026-12-06T16:52:59Z",
@@ -101,6 +281,16 @@
         "name": "dsh-go-1.1.0-arm64.apk",
         "size": 231458868,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.1.0/dsh-go-1.1.0-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.1.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 10896,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.1.0/update.json"
       }
     ],
     "date": "2026-12-06T16:53:15Z",
@@ -113,6 +303,16 @@
         "name": "dsh-go-1.0.16-arm64.apk",
         "size": 215012134,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.16/dsh-go-1.0.16-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.16/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 20929,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.16/update.json"
       }
     ],
     "date": "2026-12-06T16:53:28Z",
@@ -125,6 +325,16 @@
         "name": "dsh-go-1.0.15-arm64.apk",
         "size": 210847089,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.15/dsh-go-1.0.15-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.15/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 11215,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.15/update.json"
       }
     ],
     "date": "2026-12-06T16:53:46Z",
@@ -137,6 +347,16 @@
         "name": "dsh-go-1.0.14-arm64.apk",
         "size": 210878366,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.14/dsh-go-1.0.14-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.14/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 20467,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.14/update.json"
       }
     ],
     "date": "2026-12-06T16:54:04Z",
@@ -149,6 +369,16 @@
         "name": "dsh-go-1.0.13-arm64.apk",
         "size": 194716760,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.13/dsh-go-1.0.13-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.13/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 13515,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.13/update.json"
       }
     ],
     "date": "2026-12-06T16:54:23Z",
@@ -161,6 +391,16 @@
         "name": "dsh-go-1.0.12-arm64.apk",
         "size": 194652150,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.12/dsh-go-1.0.12-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.12/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 15651,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.12/update.json"
       }
     ],
     "date": "2026-12-06T16:54:39Z",
@@ -173,6 +413,16 @@
         "name": "dsh-go-1.0.11-arm64.apk",
         "size": 194097985,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.11/dsh-go-1.0.11-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.11/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 14345,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.11/update.json"
       }
     ],
     "date": "2026-12-06T16:54:55Z",
@@ -185,6 +435,16 @@
         "name": "dsh-go-1.0.10-arm64.apk",
         "size": 192768115,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.10/dsh-go-1.0.10-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 90,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.10/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 16867,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.10/update.json"
       }
     ],
     "date": "2026-12-06T16:55:12Z",
@@ -197,6 +457,16 @@
         "name": "dsh-go-1.0.9-arm64.apk",
         "size": 206084141,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.9/dsh-go-1.0.9-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.9/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 18138,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.9/update.json"
       }
     ],
     "date": "2026-12-06T16:55:29Z",
@@ -209,6 +479,16 @@
         "name": "dsh-go-1.0.8-arm64.apk",
         "size": 205180162,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.8/dsh-go-1.0.8-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.8/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 14414,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.8/update.json"
       }
     ],
     "date": "2026-12-06T16:55:45Z",
@@ -221,6 +501,16 @@
         "name": "dsh-go-1.0.7-arm64.apk",
         "size": 204987160,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.7/dsh-go-1.0.7-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.7/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 1969,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.7/update.json"
       }
     ],
     "date": "2026-12-06T16:56:02Z",
@@ -233,6 +523,16 @@
         "name": "dsh-go-1.0.6-arm64.apk",
         "size": 204974915,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.6/dsh-go-1.0.6-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.6/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 3650,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.6/update.json"
       }
     ],
     "date": "2026-12-06T16:56:20Z",
@@ -245,6 +545,16 @@
         "name": "dsh-go-1.0.5-arm64.apk",
         "size": 204970558,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.5/dsh-go-1.0.5-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.5/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 3653,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.5/update.json"
       }
     ],
     "date": "2026-12-06T16:56:38Z",
@@ -257,6 +567,16 @@
         "name": "dsh-go-1.0.4-arm64.apk",
         "size": 204959893,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.4/dsh-go-1.0.4-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 89,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.4/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 4200,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.4/update.json"
       }
     ],
     "date": "2026-12-06T16:56:58Z",
@@ -269,6 +589,16 @@
         "name": "dsh-go-1.0.3-arm64.apk",
         "size": 204943907,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.3/dsh-go-1.0.3-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 176,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.3/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 5316,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.3/update.json"
       }
     ],
     "date": "2026-12-06T16:57:13Z",
@@ -281,6 +611,16 @@
         "name": "dsh-go-1.0.2-arm64.apk",
         "size": 187470730,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.2/dsh-go-1.0.2-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 176,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.2/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 3288,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.2/update.json"
       }
     ],
     "date": "2026-12-06T16:57:30Z",
@@ -293,6 +633,16 @@
         "name": "dsh-go-1.0.1-arm64.apk",
         "size": 187466510,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.1/dsh-go-1.0.1-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 176,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.1/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 3600,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.1/update.json"
       }
     ],
     "date": "2026-12-06T16:57:49Z",
@@ -305,6 +655,16 @@
         "name": "dsh-go-1.0.0-arm64.apk",
         "size": 187411346,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.0/dsh-go-1.0.0-arm64.apk"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 176,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 10854,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.0.0/update.json"
       }
     ],
     "date": "2026-12-06T16:58:04Z",
