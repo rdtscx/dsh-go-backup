@@ -5,7 +5,7 @@ DSH Go 是 DeepSeek Harness 的第三方手机客户端：内置 Linux 环境，
 本仓库是 [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) 的个人镜像备份：
 
 - **源码**：每天由 [`.github/workflows/sync-upstream.yml`](.github/workflows/sync-upstream.yml) 从上游同步，只增不删，上游删除的文件在本仓库继续保留。
-- **安装包**：上游每个 Release 的 Android 安装包（arm64 APK）都会镜像到本仓库对应的 Release，只增不删；增量补丁、校验清单与更新元数据不入库。
+- **安装包**：上游每个 Release 的全部可下载文件（APK、桌面安装包、iOS / HarmonyOS 包、校验清单等）都镜像到本仓库对应 Release，只增不删；页面只展示可安装包，下载直链全部指向本仓库。
 - **下载站**：根目录 `index.html` 从本仓库的 `releases.json` 读取版本信息，所有下载直链指向本仓库，**即使上游仓库被删除，这里的下载链接依然有效**。
 
 ## 访问
