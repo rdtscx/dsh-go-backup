@@ -62,6 +62,9 @@ class RealCompanionSocialController extends CompanionSocialController {
   (int, int)? _day;
   bool _drafting = false;
   int _draftTicket = 0;
+
+  /// Withdrawals per neighbor: a scan that began before one doesn't stage.
+  final _withdrawals = <String, int>{};
   Future<void>? _pendingDraft;
   SocialOuting? _outing;
   Completer<void>? _visitCancel;
@@ -147,6 +150,7 @@ class RealCompanionSocialController extends CompanionSocialController {
     if (_db.reconcileRoster(key)) {
       _own = null;
       _cancelVisit();
+      _cancelDraft();
       _homecoming = null;
       _visitFailure = null;
       _render();
@@ -201,11 +205,14 @@ class RealCompanionSocialController extends CompanionSocialController {
         state.visitFailure == _visitFailure) {
       return;
     }
-    final s = _saved!;
+    _updateState(_saved!, hostingPending: pending);
+  }
+
+  void _updateState(CompanionSocialState s, {required bool hostingPending}) {
     state = CompanionSocialState(
       ready: true,
       card: s.card,
-      hostingPending: pending,
+      hostingPending: hostingPending,
       draft: s.draft,
       neighbors: s.neighbors,
       pendingPairs: s.pendingPairs,
@@ -272,6 +279,7 @@ class RealCompanionSocialController extends CompanionSocialController {
       _checkLive(epoch);
       final name = ref.read(companionNameProvider) ?? await ref.read(companionPackNameProvider.future) ?? '';
       _checkLive(epoch);
+      if (ticket != _draftTicket) return;
       final alias = ref.read(workshopAccountProvider).login;
       final base = SocialCard(
         fishId: _self.fishId,
@@ -286,8 +294,8 @@ class RealCompanionSocialController extends CompanionSocialController {
       _db.saveDraft(
         SocialCard(
           fishId: base.fishId,
-          fishName: socialPublicText(name.isEmpty ? card.fishName : name),
-          ownerAlias: socialPublicText(card.ownerAlias),
+          fishName: socialPublicName(name.isEmpty ? card.fishName : name),
+          ownerAlias: socialPublicName(card.ownerAlias),
           githubLogin: alias,
           publicPersona: socialPublicText(card.publicPersona),
           tags: card.tags.map(socialPublicText).toList(),
@@ -401,47 +409,56 @@ class RealCompanionSocialController extends CompanionSocialController {
   }, forCurrentCompanion: true);
 
   @override
-  Future<SocialPendingPair?> acceptInvite(String text) => _ordered<SocialPendingPair?>(() async {
-    final epoch = _rosterEpoch;
-    final from = _published();
+  Future<SocialPendingPair?> acceptInvite(String text) async {
     final code = SocialInviteCode.fromText(text);
-    if (code == null) throw const SocialException(SocialFailure.inviteInvalid);
-    if (code.fishId == _self.fishId) throw const SocialException(SocialFailure.ownInvite);
-    if (_db.scannedInviteUsed(code.fishId, code.token)) throw const SocialException(SocialFailure.inviteUsed);
-    if (_db.isBlocked(code.fishId)) throw const SocialException(SocialFailure.neighborGone);
-    if (_db.hasNeighbor(code.fishId)) throw const SocialException(SocialFailure.alreadyNeighbors);
-    final to = await _client.getCard(code.fishId);
-    _checkLive(epoch);
-    if (to == null) throw const SocialException(SocialFailure.neighborGone);
-    if (to.signingKey != code.signingKey || to.publicKey != code.publicKey) {
-      throw const SocialException(SocialFailure.inviteInvalid);
-    }
-    final now = _now;
-    final frame = sealSocialMail(
-      self: _self,
-      from: from,
-      to: to,
-      kind: 'pair',
-      at: now.millisecondsSinceEpoch,
-      body: {'token': code.token},
-    );
-    final id = _db.stagePair(to.card, to.json, now, frame, token: code.token);
-    _render();
-    if (id != null) {
-      final pending = _db.pendingMail().where((entry) => entry.id == id).firstOrNull;
-      if (pending == null) return null;
-      await _client.postMail(pending.fishId, pending.frame);
+    final withdrawals = _withdrawals[code?.fishId] ?? 0;
+    return _ordered<SocialPendingPair?>(() async {
+      final epoch = _rosterEpoch;
+      final from = _published();
+      if (code == null) throw const SocialException(SocialFailure.inviteInvalid);
+      if (code.fishId == _self.fishId) throw const SocialException(SocialFailure.ownInvite);
+      if (_db.scannedInviteUsed(code.fishId, code.token)) throw const SocialException(SocialFailure.inviteUsed);
+      if (_db.isBlocked(code.fishId)) throw const SocialException(SocialFailure.neighborGone);
+      if (_db.hasNeighbor(code.fishId)) throw const SocialException(SocialFailure.alreadyNeighbors);
+      final to = await _client.getCard(code.fishId);
       _checkLive(epoch);
-      _db.mailSent(id);
-    }
-    _render();
-    return state.pendingPairs.where((pair) => pair.card.fishId == code.fishId).firstOrNull;
-  }, forCurrentCompanion: true);
+      if (to == null) throw const SocialException(SocialFailure.neighborGone);
+      if (to.signingKey != code.signingKey || to.publicKey != code.publicKey) {
+        throw const SocialException(SocialFailure.inviteInvalid);
+      }
+      final now = _now;
+      final frame = sealSocialMail(
+        self: _self,
+        from: from,
+        to: to,
+        kind: 'pair',
+        at: now.millisecondsSinceEpoch,
+        body: {'token': code.token},
+      );
+      if ((_withdrawals[code.fishId] ?? 0) != withdrawals) return null;
+      final id = _db.stagePair(to.card, to.json, now, frame, token: code.token);
+      _render();
+      if (id != null) {
+        final pending = _db.pendingMailById(id);
+        if (pending == null) return null;
+        await _client.postMail(pending.fishId, pending.frame);
+        _checkLive(epoch);
+        _db.mailSent(id);
+      }
+      _render();
+      return state.pendingPairs.where((pair) => pair.card.fishId == code.fishId).firstOrNull;
+    }, forCurrentCompanion: true);
+  }
 
-  SocialNeighbor _neighbor(String fishId) => state.neighbors.firstWhere(
-    (n) => n.card.fishId == fishId,
-    orElse: () => throw const SocialException(SocialFailure.neighborGone),
-  );
+  SocialNeighbor _visitNeighbor(String fishId) {
+    final peer = state.neighbors.firstWhere(
+      (n) => n.card.fishId == fishId,
+      orElse: () => throw const SocialException(SocialFailure.neighborGone),
+    );
+    final cap = state.pace.perNeighborDailyCap;
+    if (cap != null && peer.visitsToday >= cap) throw const SocialException(SocialFailure.dailyCapReached);
+    return peer;
+  }
 
   @override
   Future<void> sync() => _syncing ??= _ordered(_poll).whenComplete(() => _syncing = null).then((_) async {
@@ -623,13 +640,13 @@ class RealCompanionSocialController extends CompanionSocialController {
   Future<void> sendVisit(String fishId, {required VisitGift gift, String? note}) =>
       _ordered(() => _depart(fishId, gift, note), forCurrentCompanion: true);
 
-  Future<void> _depart(String fishId, VisitGift gift, String? note) async {
+  /// [wanted], for an automatic outing, is asked once the lookups are done:
+  /// the pace may have changed while they were out.
+  Future<void> _depart(String fishId, VisitGift gift, String? note, {bool Function()? wanted}) async {
     final epoch = _rosterEpoch;
     _render();
     if (_outing != null) throw const SocialException(SocialFailure.outingUnderway);
-    final peer = _neighbor(fishId);
-    final cap = state.pace.perNeighborDailyCap;
-    if (cap != null && peer.visitsToday >= cap) throw const SocialException(SocialFailure.dailyCapReached);
+    _visitNeighbor(fishId);
     if (note != null) requirePublicText([note]);
     final from = _published();
     final hosted = await _client.getCard(fishId);
@@ -640,9 +657,12 @@ class RealCompanionSocialController extends CompanionSocialController {
     if (wire == null) throw const SocialException(SocialFailure.neighborGone);
     final cached = await _client.codec.verify(wire);
     _checkLive(epoch);
+    // Reconciliation may withdraw the card without advancing the notifier epoch.
+    if (_own != from) return;
+    if (wanted != null && !wanted()) return;
     _render();
     final visitor = _model(runner);
-    final trip = SocialOuting(neighbor: _neighbor(fishId), gift: gift, startedAt: _now);
+    final trip = SocialOuting(neighbor: _visitNeighbor(fishId), gift: gift, startedAt: _now);
     final previousHomecoming = _homecoming;
     final previousFailure = _visitFailure;
     _outing = trip;
@@ -723,7 +743,8 @@ class RealCompanionSocialController extends CompanionSocialController {
       if (ref.mounted && _outing == trip) {
         _outing = null;
         _visitFailure = e is SocialException ? e.failure : SocialFailure.visitFailed;
-        _render();
+        // Report the failed trip even when the database is still unavailable.
+        _updateState(state, hostingPending: state.hostingPending);
       }
     } finally {
       if (identical(_visitCancel, cancel)) _visitCancel = null;
@@ -739,7 +760,15 @@ class RealCompanionSocialController extends CompanionSocialController {
 
   Future<void> _autoVisit() async {
     if (_outing != null || _own == null) return;
-    final pace = state.pace;
+    // The saved pace: setPace doesn't wait for this, and the view may lag it.
+    final pace = _db.pace;
+    bool unchanged() {
+      final now = _db.pace;
+      return now.pace == pace.pace &&
+          now.customDays == pace.customDays &&
+          now.perNeighborDailyCap == pace.perNeighborDailyCap;
+    }
+
     final days = switch (pace.pace) {
       VisitPace.manual => 0,
       VisitPace.daily => 1,
@@ -769,24 +798,26 @@ class RealCompanionSocialController extends CompanionSocialController {
           );
     for (final peer in peers) {
       try {
-        await _depart(peer.card.fishId, VisitGift.values[Random.secure().nextInt(VisitGift.values.length)], null);
+        final gift = VisitGift.values[Random.secure().nextInt(VisitGift.values.length)];
+        await _depart(peer.card.fishId, gift, null, wanted: unchanged);
         return;
       } on SocialException catch (e) {
         if (e.failure != SocialFailure.neighborGone) rethrow;
       }
+      if (!unchanged()) return;
     }
   }
 
   @override
   void acknowledgeHomecoming() {
-    if (_homecoming == null && _visitFailure == null) return;
+    if (!ref.mounted || (_homecoming == null && _visitFailure == null)) return;
     _homecoming = null;
     _visitFailure = null;
-    _render();
+    _updateState(state, hostingPending: state.hostingPending);
   }
 
   @override
-  Future<void> markRead(String postcardId) => _ordered(() async {
+  Future<void> markRead(String postcardId) => _local(() async {
     _db.markRead(postcardId);
     _render();
   });
@@ -798,7 +829,7 @@ class RealCompanionSocialController extends CompanionSocialController {
   });
 
   @override
-  Future<void> setPace(SocialPace pace) => _ordered(() async {
+  Future<void> setPace(SocialPace pace) => _local(() async {
     _db.setPace(pace);
     _render();
   });
@@ -817,10 +848,13 @@ class RealCompanionSocialController extends CompanionSocialController {
   });
 
   @override
-  Future<void> dismissPendingPair(String fishId) => _ordered(() async {
-    _db.dismissPendingPair(fishId);
-    _render();
-  });
+  Future<void> dismissPendingPair(String fishId) {
+    _withdrawals.update(fishId, (n) => n + 1, ifAbsent: () => 1);
+    return _local(() async {
+      _db.dismissPendingPair(fishId);
+      _render();
+    });
+  }
 
   @override
   Future<void> removeNeighbor(String fishId, {bool block = false}) => _local(() async {
