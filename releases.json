@@ -2,6 +2,48 @@
   {
     "assets": [
       {
+        "name": "dsh-go-1.8.2-arm64.apk",
+        "size": 240132098,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/dsh-go-1.8.2-arm64.apk"
+      },
+      {
+        "name": "dsh-go-1.8.2-from-1.8.0-arm64.dshdelta",
+        "size": 24398553,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/dsh-go-1.8.2-from-1.8.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.8.2-from-1.8.1-arm64.dshdelta",
+        "size": 24583578,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/dsh-go-1.8.2-from-1.8.1-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-1.8.2-ios-unsigned.ipa",
+        "size": 139341970,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/dsh-go-1.8.2-ios-unsigned.ipa"
+      },
+      {
+        "name": "dsh-go-1.8.2-ohos-unsigned.hap",
+        "size": 131062684,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/dsh-go-1.8.2-ohos-unsigned.hap"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 299,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 23048,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.2/update.json"
+      }
+    ],
+    "date": "2026-12-11T05:37:38Z",
+    "name": "DSH Go 1.8.2",
+    "tag": "v1.8.2"
+  },
+  {
+    "assets": [
+      {
         "name": "dsh-go-1.8.1-arm64.apk",
         "size": 239462060,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v1.8.1/dsh-go-1.8.1-arm64.apk"
