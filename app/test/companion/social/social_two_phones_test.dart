@@ -1860,7 +1860,7 @@ void main() {
         final epoch = room.read(socialRosterChangeProvider);
         final generation = store.rosterGeneration;
         final posts = [worker.mailPosts[guest.id], worker.mailPosts[other.id]];
-        final expectedCalls = [(oldPersona, hostName, 1, false, 512), (oldPersona, hostName, 1, true, 512)];
+        final expectedCalls = [(oldPersona, hostName, 1, false, 3000), (oldPersona, hostName, 1, true, 3000)];
         expect(calls.map((call) => (call.persona, call.name, call.slot, call.correction, call.tokens)), expectedCalls);
         var adoptionFinished = false;
         disk.holdOwner = newKey;
@@ -3973,6 +3973,11 @@ void main() {
       '月' * 14 + 'password=x',
       startsWith('月' * 14),
     ),
+    (
+      'a generated outfit keeps the contact masking already applied to the room name',
+      'Fern reed@例子.test',
+      'Fern •••',
+    ),
   ]) {
     test(description, () async {
       const persona = '下雨时在窗台看水滴。';
@@ -4569,6 +4574,67 @@ void main() {
     await guest.actions.sync();
     expect(guest.state.pace.customDays, 0);
     expect(guest.state.pace.perNeighborDailyCap, 0);
+  });
+
+  test('hiding stays after an in-flight card update when the room is rebuilt', () async {
+    const watchdog = Duration(seconds: 5);
+    final slim = guest.container.read(slimModeProvider.notifier);
+    await slim.ready;
+    final actions = guest.actions;
+    final room = guest.container.listen(companionSocialProvider, (_, _) {});
+    addTearDown(room.close);
+    await actions.sync();
+    final id = guest.id;
+    final store = await phoneStore(guest);
+    final entered = Completer<void>();
+    final release = Completer<void>();
+    final methods = <String>[];
+    worker.beforeRequest = (request) async {
+      if (request.url.path != '/api/fish/v1/$id/card' || !['PUT', 'DELETE'].contains(request.method)) return;
+      methods.add(request.method);
+      if (request.method == 'PUT' && !entered.isCompleted) {
+        entered.complete();
+        await release.future;
+      }
+    };
+    final errors = <Object>[];
+    final operations = <Future<void>>[
+      actions.publishCard(guest.state.card!.copyWith(greetingLine: '门前的花开了')).catchError(errors.add),
+    ];
+    try {
+      await entered.future.timeout(watchdog);
+      operations.add(actions.setHidden(true).catchError(errors.add));
+      await guest.until((state) => state.hidden).timeout(watchdog);
+      expect(store.hidden, isTrue);
+
+      await slim.show(SlimFeature.companion, false);
+      await guest.container.pump();
+      await actions.sync().timeout(watchdog);
+      await slim.show(SlimFeature.companion, true);
+      operations.add(guest.actions.sync().catchError(errors.add));
+      await guest.until((state) => state.ready && state.hidden).timeout(watchdog);
+      await guest.container.pump();
+      // The rebuilt room can finish its local reads, but its withdrawal must
+      // still wait for the old request already handed to the HTTP client.
+      await Future<void>.delayed(Duration.zero);
+      expect(methods, ['PUT']);
+      expect(store.pendingHosting, isNotNull);
+    } finally {
+      release.complete();
+      try {
+        await Future.wait(operations).timeout(watchdog);
+      } catch (error) {
+        errors.add(error);
+      } finally {
+        worker.beforeRequest = null;
+      }
+    }
+    expect(errors, isEmpty);
+    expect(guest.state.hidden, isTrue);
+    expect(guest.state.hostingPending, isFalse);
+    expect(store.pendingHosting, isNull);
+    expect(methods, ['PUT', 'DELETE']);
+    expect(worker.cards.containsKey(id), isFalse);
   });
 
   test('queued hosting uses the persisted hidden choice after a failed refresh', () async {
@@ -5606,6 +5672,55 @@ void main() {
       guest.actions.publishCard(guest.state.card!.copyWith(ownerAlias: login)),
       _failsWith(SocialFailure.privateText),
     );
+  });
+
+  test('island claim network errors preserve the approved card for an explicit retry', () async {
+    const login = 'river';
+    const dna = WhaleIslandDna.defaultPreview;
+    final previousWire = List<int>.of(worker.cards[guest.id]!);
+    worker.claim = WhaleIslandClaimResult(
+      serialNo: 17,
+      githubId: 23,
+      handle: login,
+      dna: dna,
+      dnaHash: dna.dnaHash,
+      claimedAt: '2026-12-08T12:00:00Z',
+      totalClaimed: 30,
+      fishId: guest.id,
+    );
+    SharedPreferences.setMockInitialValues({
+      easterEggStorageKey: jsonEncode({
+        'stargazer': {
+          'githubId': 23,
+          'login': login,
+          'starredAtMs': 1,
+          'verifiedAtMs': 2,
+          'serialNo': 17,
+          'islandDna': dna.toJson(),
+        },
+      }),
+    });
+    await guest.account.write(workshopAccountKey, jsonEncode({'token': 'fixtureOnly', 'id': 23, 'login': login}));
+    guest.restart();
+    await guest.actions.draftCard();
+    final draft = guest.state.draft!;
+    guest.afterResponse = (request, _) async {
+      if (request.url.path == '/api/island/claim') throw http.ClientException('The claim response was lost');
+    };
+
+    await expectLater(guest.actions.publishCard(draft), _failsWith(SocialFailure.offline));
+    expect(worker.claimHeaders, hasLength(1));
+    expect(worker.cards[guest.id], previousWire);
+    expect(guest.state.card!.githubLogin, isNull);
+    expect(guest.state.draft!.githubLogin, login);
+    expect(guest.state.hostingPending, isFalse);
+
+    guest.afterResponse = null;
+    await guest.actions.publishCard(draft);
+    final hosted = await guest.codec.verify(jsonDecode(utf8.decode(worker.cards[guest.id]!)));
+    expect(hosted.card.githubLogin, login);
+    expect(guest.state.draft, isNull);
+    expect(worker.claimHeaders, hasLength(2));
   });
 
   test('cold-start drafts use restored settings and claim only the matching signed-in account', () async {

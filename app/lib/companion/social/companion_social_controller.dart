@@ -68,6 +68,7 @@ class RealCompanionSocialController extends CompanionSocialController {
   String? _rosterKey;
   int get _rosterEpoch => ref.read(socialRosterChangeProvider);
   Future<void> _tail = Future.value();
+  // Preserve card-write order across rebuilds, including an in-flight PUT.
   Future<void> _hosting = Future.value();
   CompanionSocialState? _saved;
   int _revision = -1;
@@ -98,7 +99,7 @@ class RealCompanionSocialController extends CompanionSocialController {
     _opened = null;
     _own = null;
     _opening = _syncing = null;
-    _tail = _hosting = Future.value();
+    _tail = Future.value();
     _saved = null;
     _revision = -1;
     _day = null;
@@ -239,7 +240,9 @@ class RealCompanionSocialController extends CompanionSocialController {
       return await action();
     } catch (error) {
       if (error is _SocialActionCancelled || !_isCurrent(epoch)) return null;
-      if (error is SocketException || error is TimeoutException) {
+      if (error is SocketException ||
+          error is TimeoutException ||
+          error is WhaleIslandClaimException && error.error == WhaleIslandClaimError.networkError) {
         throw const SocialException(SocialFailure.offline);
       }
       rethrow;
@@ -338,7 +341,11 @@ class RealCompanionSocialController extends CompanionSocialController {
         .catchError((Object error, StackTrace trace) {
           unavailable =
               error is SocialException &&
-              (error.failure == SocialFailure.noModel || error.failure == SocialFailure.privateText);
+              const {
+                SocialFailure.noModel,
+                SocialFailure.draftFailed,
+                SocialFailure.privateText,
+              }.contains(error.failure);
           Error.throwWithStackTrace(error, trace);
         })
         .whenComplete(() {
@@ -391,7 +398,7 @@ class RealCompanionSocialController extends CompanionSocialController {
       _db.saveDraft(
         SocialCard(
           fishId: base.fishId,
-          fishName: socialPublicName(name.isEmpty ? card.fishName : name),
+          fishName: socialPublicName(socialInput(name.isEmpty ? card.fishName : name)),
           ownerAlias: socialPublicName(card.ownerAlias),
           githubLogin: alias,
           publicPersona: socialPublicText(card.publicPersona),

@@ -1,5 +1,5 @@
 // One public card and one bounded queue of opaque ciphertext per fishId.
-import { json, jsonText, readCapped } from './api';
+import { failureCategory, json, jsonText, readCapped } from './api';
 import type { Env } from './env';
 import { FISH_CARD_LIMIT, canonicalJson, decodeFishBase64, fishIdFromKey, verifyFishCard } from './fish-canonical';
 import { burstAllowed, clientKey } from './limits';
@@ -54,8 +54,12 @@ export async function fishMailbox(request: Request, env: Env): Promise<Response>
   const ns = env.BLIND_MAILBOX;
   if (!ns) return error(503, 'internal');
   const url = 'https://mailbox/' + action;
+  let stage = 'request';
   try {
-    if (action === 'card' && method === 'GET') return await ns.get(ns.idFromName(fishId)).fetch(url);
+    if (action === 'card' && method === 'GET') {
+      stage = 'mailbox';
+      return await ns.get(ns.idFromName(fishId)).fetch(url);
+    }
 
     if (action === 'mail' && method === 'POST') {
       const client = await sha256('dsh.fish.mail.quota.v1\n' + clientKey(request));
@@ -65,10 +69,12 @@ export async function fishMailbox(request: Request, env: Env): Promise<Response>
       if (!bytes.length) return error(400, 'bad_request');
       const quotas = env.FISH_MAIL_QUOTA;
       if (!quotas) return error(503, 'internal');
+      stage = 'quota';
       const quota = await quotas.get(quotas.idFromName(client)).fetch('https://quota/reserve', {
         method, body: String(bytes.length),
       });
       if (!quota.ok) return quota;
+      stage = 'mailbox';
       return await ns.get(ns.idFromName(fishId)).fetch(url, { method, headers: { 'X-Fish-Source': client }, body: bytes });
     }
 
@@ -94,9 +100,11 @@ export async function fishMailbox(request: Request, env: Env): Promise<Response>
       if (!Array.isArray(ack?.ids) || !ack.ids.every(id => typeof id === 'string')) return error(400, 'bad_request');
       body = JSON.stringify(ack.ids.filter(id => id.length === 36));
     }
+    stage = 'mailbox';
     return await ns.get(ns.idFromName(fishId)).fetch(url, { method, headers, body });
-  } catch {
-    // Binding or runtime failures are opaque. Do not log bodies, headers or IPs.
+  } catch (cause) {
+    // Keep only bounded runtime flags; exception text can contain request data.
+    console.error('fish mailbox failed', { method, action, stage, category: failureCategory(cause) });
     return error(503, 'internal');
   }
 }
