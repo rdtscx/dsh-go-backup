@@ -17,6 +17,16 @@
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.2.0/dsh-go-2.2.0-ohos-unsigned.hap"
       },
       {
+        "name": "dsh-go-linux-x64-2.2.0.AppImage",
+        "size": 102697464,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.2.0/dsh-go-linux-x64-2.2.0.AppImage"
+      },
+      {
+        "name": "dsh-go-linux-x64-2.2.0.tar.gz",
+        "size": 111548315,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.2.0/dsh-go-linux-x64-2.2.0.tar.gz"
+      },
+      {
         "name": "dsh-go-windows-x64-2.2.0-setup.exe",
         "size": 70297783,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.2.0/dsh-go-windows-x64-2.2.0-setup.exe"
