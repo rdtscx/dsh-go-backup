@@ -2,6 +2,48 @@
   {
     "assets": [
       {
+        "name": "dsh-go-2.3.3-arm64.apk",
+        "size": 292922234,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/dsh-go-2.3.3-arm64.apk"
+      },
+      {
+        "name": "dsh-go-2.3.3-from-2.3.0-arm64.dshdelta",
+        "size": 126136475,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/dsh-go-2.3.3-from-2.3.0-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-2.3.3-from-2.3.1-arm64.dshdelta",
+        "size": 126136433,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/dsh-go-2.3.3-from-2.3.1-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-2.3.3-from-2.3.2-arm64.dshdelta",
+        "size": 126136475,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/dsh-go-2.3.3-from-2.3.2-arm64.dshdelta"
+      },
+      {
+        "name": "dsh-go-2.3.3-from-2.3.3-arm64.dshdelta",
+        "size": 33151429,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/dsh-go-2.3.3-from-2.3.3-arm64.dshdelta"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 514,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 5123,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/update.json"
+      }
+    ],
+    "date": "2026-12-24T05:00:36Z",
+    "name": "DSH Go 2.3.3",
+    "tag": "v2.3.3"
+  },
+  {
+    "assets": [
+      {
         "name": "dsh-go-2.3.2-arm64.apk",
         "size": 292917089,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.2/dsh-go-2.3.2-arm64.apk"
