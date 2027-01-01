@@ -2,6 +2,68 @@
   {
     "assets": [
       {
+        "name": "dsh-go-2.4.0-arm64.apk",
+        "size": 294728064,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-2.4.0-arm64.apk"
+      },
+      {
+        "name": "dsh-go-2.4.0-ios-unsigned.ipa",
+        "size": 173999024,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-2.4.0-ios-unsigned.ipa"
+      },
+      {
+        "name": "dsh-go-2.4.0-ohos-unsigned.hap",
+        "size": 176267073,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-2.4.0-ohos-unsigned.hap"
+      },
+      {
+        "name": "dsh-go-linux-x64-2.4.0.AppImage",
+        "size": 104888824,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-linux-x64-2.4.0.AppImage"
+      },
+      {
+        "name": "dsh-go-linux-x64-2.4.0.tar.gz",
+        "size": 114337733,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-linux-x64-2.4.0.tar.gz"
+      },
+      {
+        "name": "dsh-go-macos-arm64-2.4.0.dmg",
+        "size": 103714555,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-macos-arm64-2.4.0.dmg"
+      },
+      {
+        "name": "dsh-go-macos-x64-2.4.0.dmg",
+        "size": 109880866,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-macos-x64-2.4.0.dmg"
+      },
+      {
+        "name": "dsh-go-windows-x64-2.4.0-setup.exe",
+        "size": 71990461,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-windows-x64-2.4.0-setup.exe"
+      },
+      {
+        "name": "dsh-go-windows-x64-2.4.0.zip",
+        "size": 105971296,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/dsh-go-windows-x64-2.4.0.zip"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 378,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/SHA256SUMS"
+      },
+      {
+        "name": "update.json",
+        "size": 7909,
+        "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.4.0/update.json"
+      }
+    ],
+    "date": "2027-01-01T19:41:28Z",
+    "name": "DSH Go 2.4.0",
+    "tag": "v2.4.0"
+  },
+  {
+    "assets": [
+      {
         "name": "dsh-go-2.3.3-arm64.apk",
         "size": 292922234,
         "url": "https://github.com/rdtscx/dsh-go-backup/releases/download/v2.3.3/dsh-go-2.3.3-arm64.apk"
